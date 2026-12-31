@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RestoreProof</title><link rel="stylesheet" href="style.css">
+<main><header><strong><span>◎</span> RestoreProof</strong><small>LOCAL ONLY &nbsp; / &nbsp; SHA-256</small><button id="sample">Load drill</button><button id="reset">Clear</button></header>
+<div class="intro"><h1>Restore inspection</h1><p>Check recovered files against a trusted snapshot. File contents stay on this device.</p></div>
+<div class="rail"><section><small>01 &nbsp; / &nbsp; TRUSTED SOURCE</small><h2 id="baseline">Select originals</h2>
+<label>Choose folder<input type="file" webkitdirectory multiple id="original"></label>
+<label>Open manifest<input type="file" accept=".json" id="import"></label>
+<button id="manifest">Save manifest</button></section>
+<section><small>02 &nbsp; / &nbsp; RECOVERED COPY</small><h2 id="target">Choose a restore</h2>
+<label>Choose folder<input type="file" webkitdirectory multiple id="restore"></label>
+<label>Select files<input type="file" multiple id="flat"></label>
+<button id="empty">Compare empty</button><button id="retry" hidden>Run corrected drill</button></section></div>
+<div id="notice" role="status"></div>
+<div id="summary"></div><div id="delta" aria-live="polite"></div>
+<div class="head"><h2>Recovery checklist</h2><select id="filter" aria-label="Filter results"><option>All findings</option><option>Needs action</option><option>Verified</option></select><button id="report">Export report</button></div>
+<div id="rows"></div>
+<footer>Trusted manifests must be stored separately. A matching file can still be unsafe or unusable. Verify application recovery independently.</footer>
+</main><script src="audit.js"></script><script src="app.js"></script></html>
